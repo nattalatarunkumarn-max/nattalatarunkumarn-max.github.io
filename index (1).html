@@ -1,0 +1,172 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarun Kumar Nattala - Professional Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Professional portfolio of Tarun Kumar Nattala, a Senior Analyst specializing in data analysis, sales enablement, and strategic insights with expertise in SQL, Python, Power BI, and AI-driven tools.">
+  <meta name="keywords" content="Tarun Kumar Nattala, Senior Analyst, Business Analyst, Sales Enablement, Data Analysis, SQL, Python, Power BI, AI Tools, Cross-Functional Collaboration, Strategic Analytics">
+  <style>
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+    .fade-in { animation: fadeIn 1s ease-out; }
+    .slide-in-left { animation: slideInLeft 1s ease-out; }
+    .slide-in-right { animation: slideInRight 1s ease-out; }
+    .hover-scale:hover { transform: scale(1.03); transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); }
+    .gradient-bg { background: linear-gradient(135deg, #1e3a8a, #7c3aed); }
+    .section-bg { background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.1)); }
+  </style>
+  <script>
+    // Scroll-triggered animations
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(entry.target.dataset.animation);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(element => {
+        observer.observe(element);
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+  <!-- Header -->
+  <header class="gradient-bg text-white py-16 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://source.unsplash.com/random/1920x1080/?data,analytics')] bg-cover bg-center opacity-20"></div>
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <h1 class="text-5xl md:text-6xl font-extrabold fade-in">Tarun Kumar Nattala</h1>
+      <p class="text-2xl md:text-3xl mt-4 font-light fade-in" style="animation-delay: 0.2s;">Senior Analyst | Transforming Data into Strategic Success</p>
+      <div class="mt-8 flex justify-center gap-6">
+        <a href="mailto:nattalatarunkumarn@gmail.com" class="text-blue-200 hover:text-white underline hover-scale">nattalatarunkumarn@gmail.com</a>
+        <span class="text-blue-200">|</span>
+        <a href="tel:+12032528002" class="text-blue-200 hover:text-white underline hover-scale">203-252-8002</a>
+        <span class="text-blue-200">|</span>
+        <a href="https://www.linkedin.com/in/tarun-kumar-b91b08175/" class="text-blue-200 hover:text-white underline hover-scale" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="container mx-auto px-4 py-16 section-bg">
+    <h2 class="text-4xl font-semibold text-center mb-8 text-blue-300 fade-in">My Journey</h2>
+    <div class="max-w-3xl mx-auto text-lg bg-gray-800 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="fade-in">
+      <div class="flex flex-col md:flex-row gap-6">
+        <img src="https://source.unsplash.com/random/300x300/?analyst,professional" alt="Tarun Kumar Nattala working on data analytics" class="w-full md:w-1/3 rounded-lg shadow-md">
+        <p class="leading-relaxed">I’m a Senior Analyst with a deep passion for transforming complex data into strategies that drive business growth. Over the past two years, I’ve thrived in dynamic startup environments, mastering data analysis, sales enablement, and process optimization. With expertise in SQL, Python, Power BI, Tableau, and AI-driven analytics, I excel at solving intricate challenges and delivering measurable results. My projects, funded by prestigious institutions like Princeton University and the National Science Foundation, showcase my ability to innovate and impact. I’m driven to collaborate across Sales, Operations, and IT teams, bringing clarity and success to fast-paced settings like Kaseya’s, where innovation fuels transformative change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="bg-gray-800 py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-semibold text-center mb-8 text-blue-300 fade-in">My Professional Path</h2>
+      <div class="max-w-4xl mx-auto space-y-12">
+        <div class="bg-gray-700 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-left">
+          <h3 class="text-2xl font-semibold mb-4 text-blue-200">Business Analyst at Aledade Inc, Bethesda, MD (2024–2025)</h3>
+          <img src="https://source.unsplash.com/random/300x200/?healthcare,analytics" alt="Aledade analytics work" class="w-full rounded-lg mb-4">
+          <p class="leading-relaxed">At Aledade, a healthcare startup revolutionizing physician empowerment, I immersed myself in strategic analytics to elevate sales and operational performance. Using SQL and Power BI, I designed dashboards that uncovered critical trends, boosting process efficiency by 15%. I collaborated closely with Sales, Operations, Finance, and Legal teams to craft data-driven strategies that informed C-level decisions. By integrating AI-driven tools, I streamlined reporting processes, cutting manual effort by 20% and enhancing forecasting precision. This role sharpened my ability to navigate complex organizational dynamics, deliver clear insights to diverse stakeholders, and thrive in a high-pressure, results-driven environment.</p>
+        </div>
+        <div class="bg-gray-700 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-right">
+          <h3 class="text-2xl font-semibold mb-4 text-blue-200">Business Data Analyst at Bastion Health, Farmington, CT (2024)</h3>
+          <img src="https://source.unsplash.com/random/300x200/?sales,dashboard" alt="Bastion Health sales dashboard" class="w-full rounded-lg mb-4">
+          <p class="leading-relaxed">At Bastion Health, a men’s digital health startup, I empowered sales teams by harnessing data to drive growth. I crafted Power BI dashboards to track key performance metrics, which led to a 20% increase in sales pipeline efficiency through targeted strategies. Using AI tools, I automated data collection and analysis, making reporting faster and more accurate. Working with Sales, Marketing, and HR teams, I aligned insights with business objectives, from enhancing customer engagement to optimizing workflows. I also tackled special projects, analyzing case data to uncover cost-saving opportunities while upholding strict data confidentiality standards.</p>
+        </div>
+        <div class="bg-gray-700 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-left">
+          <h3 class="text-2xl font-semibold mb-4 text-blue-200">Data Engineer at SRM University, AP, India (2021–2022)</h3>
+          <img src="https://source.unsplash.com/random/300x200/?data,science" alt="SRM University data project" class="w-full rounded-lg mb-4">
+          <p class="leading-relaxed">My career began with a transformative project at SRM University, funded by Princeton University and the National Science Foundation. I worked on a deep learning-based CAD system, analyzing vast datasets with Python and Excel to achieve a remarkable 91% system accuracy. By optimizing data workflows, I reduced processing time by 30%, enhancing scalability. Collaborating with technical teams, I ensured data accuracy and compliance while presenting findings to diverse audiences, sparking adoption of innovative solutions. This experience ignited my passion for using data to solve real-world challenges and set the foundation for my analytical career.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="container mx-auto px-4 py-16 section-bg">
+    <h2 class="text-4xl font-semibold text-center mb-8 text-blue-300 fade-in">My Impactful Projects</h2>
+    <div class="max-w-4xl mx-auto space-y-12">
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-right">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-200">Telecom Customer Churn Analysis (Funded by Princeton University & NSF)</h3>
+        <img src="https://source.unsplash.com/random/300x200/?telecom,data" alt="Telecom churn analysis" class="w-full rounded-lg mb-4">
+        <p class="leading-relaxed">One of my most rewarding endeavors was a telecom churn analysis project, supported by Princeton University and the NSF. I delved into a dataset of over 2 million customer records, using SQL and Power BI to uncover patterns in customer behavior. Through predictive analytics, I identified key drivers of churn and developed strategies that reduced it by 15%. By automating data processing with AI tools, I made reporting more efficient and accurate, empowering stakeholders to make informed decisions about customer retention. This project showcased my ability to blend technical expertise with strategic vision to deliver measurable business impact.</p>
+      </div>
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-left">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-200">Stock Price Prediction Analysis (Funded by Princeton University & NSF)</h3>
+        <img src="https://source.unsplash.com/random/300x200/?stock,finance" alt="Stock price prediction" class="w-full rounded-lg mb-4">
+        <p class="leading-relaxed">Another defining moment in my career was a stock price prediction project, also backed by Princeton and the NSF. Using Python’s Pandas and NumPy libraries, I built predictive models that achieved 75% accuracy in forecasting stock trends, leading to a 12% improvement in investment returns. I collaborated with stakeholders to produce actionable reports that identified market trends and informed strategic decisions. Ensuring compliance with financial data standards was paramount, and I took pride in maintaining data integrity. This project highlighted my ability to tackle complex challenges and drive financial success through analytics.</p>
+      </div>
+      <div class="bg-gray-800 p-8 rounded-xl shadow-lg hover-scale animate-on-scroll" data-animation="slide-in-right">
+        <h3 class="text-2xl font-semibold mb-4 text-blue-200">Market Performance Analysis with Power BI</h3>
+        <img src="https://source.unsplash.com/random/300x200/?market,analytics" alt="Market performance dashboard" class="w-full rounded-lg mb-4">
+        <p class="leading-relaxed">In a recent project, I leveraged Power BI to create dynamic dashboards that tracked market performance metrics for a consumer-focused initiative. My analysis drove a 5% increase in market share by providing data-driven recommendations for sales and marketing strategies. By integrating AI automation, I reduced manual updates by 15%, allowing more time for strategic work. I worked closely with cross-functional teams to ensure our insights aligned with business goals, delivering clear and actionable reports that empowered stakeholders to make confident decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="gradient-bg py-16 text-center">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-semibold mb-8 text-white fade-in">Let’s Collaborate</h2>
+      <div class="max-w-2xl mx-auto text-lg text-white animate-on-scroll" data-animation="fade-in">
+        <p>I’m passionate about harnessing data to drive transformative change and am excited to explore opportunities to contribute to innovative organizations like Kaseya. Let’s connect to discuss how my expertise in strategic analytics, sales enablement, and cross-functional collaboration can fuel your team’s success.</p>
+        <div class="mt-8 flex justify-center gap-6">
+          <a href="mailto:nattalatarunkumarn@gmail.com" class="text-blue-200 hover:text-white underline hover-scale">nattalatarunkumarn@gmail.com</a>
+          <a href="tel:+12032528002" class="text-blue-200 hover:text-white underline hover-scale">203-252-8002</a>
+          <a href="https://www.linkedin.com/in/tarun-kumar-b91b08175/" class="text-blue-200 hover:text-white underline hover-scale" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-6 text-center">
+    <p>&copy; 2025 Tarun Kumar Nattala. All rights reserved.</p>
+  </footer>
+</body>
+</html>
